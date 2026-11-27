@@ -32,6 +32,31 @@ class OperationalResilienceTests(unittest.TestCase):
             payload = jobs.run_json_command(Path("."), ["dummy"])
         self.assertEqual(payload["results"][0]["id"], "abc")
 
+    def test_freehire_url_fallback(self) -> None:
+        direct = "https://example.com/job"
+        apply = "https://example.com/apply"
+        fallback = "https://freehire.me/jobs/data-analyst-abc"
+        for fields, expected in [
+            ({"url": direct, "apply_url": apply}, direct),
+            ({"url": None, "apply_url": apply}, apply),
+            ({"url": ""}, fallback),
+            ({}, fallback),
+        ]:
+            with self.subTest(fields=fields):
+                row = jobs.make_job("FreeHire", "Spain", "data", {
+                    "id": "data-analyst-abc", **fields,
+                })
+                self.assertEqual(row["url"], expected)
+                unique, _ = jobs.deduplicate([row])
+                self.assertEqual(unique[0]["urls_seen"], expected)
+
+    def test_freehire_invalid_slug_and_other_sources_unchanged(self) -> None:
+        for slug in ("", "../bad", "https://example.com"):
+            row = jobs.make_job("FreeHire", "Spain", "data", {"id": slug})
+            self.assertEqual(row["url"], "")
+        row = jobs.make_job("LinkedIn", "Spain", "data", {"id": "123"})
+        self.assertEqual(row["url"], "")
+
     def test_freehire_retries_smaller_page_after_first_failure(self) -> None:
         successful = {
             "results": [

@@ -10,11 +10,11 @@
   "canonical_sha256": {
     "scoring_v1.py": "a452ce54b7adc8fc81866bde05f88843c61711cb3bbba411e58d56f57da9559e",
     "scoring_v2.py": "95f13d4814e6c656490ce26b405355d199962df20b67ac35d45cc6b879ac2c10",
-    "jobs_v6_4_recall_guard.py": "78aeff805ca5c50c6039c8fce582ba38b874547e85a2321971fd11354ec7a8be",
+    "jobs_v6_4_recall_guard.py": "e52694c5c801272e844db4cf06a39e75250191fd372072693f6620e0a168a04d",
     "tests/test_recall_guard.py": "93f38a40e0141cfffad9069b23c725d5b79f4853892aeed2238fcab908979d11",
     "tests/test_scoring_v1.py": "5e25b64cf5c004807a618b99a4809b1483542a1979143bc47d2e8cd188339b58",
     "tests/test_scoring_v2.py": "85227a2635e31b1eae25954c31a761cf727dd03c504ec73f4f9c283271fe5961",
-    "tests/test_operational_resilience.py": "720d092e4a990997e9316990f9821387b34527cc0437470739da5b6c083657cf",
+    "tests/test_operational_resilience.py": "8320e62dd1d58164517da1ca324d8e8594a06df15f5a6c3e299b1ab24852a278",
     "evaluation/synthetic_policy_cases.json": "2a4d1123c3a17d2b0a530ab1eebccae2ca15e26d6781e5793319e92b9638e0fa",
     "evaluation/validate_public_synthetic.py": "8e7e2186db7d30627611a2d8ec0394ee40fd19faeebe4ba6f57b43ee4df7f0a0"
   }

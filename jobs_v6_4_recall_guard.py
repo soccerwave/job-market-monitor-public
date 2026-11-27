@@ -566,6 +566,14 @@ def make_job(source: str, scope: str, query: str, item: dict[str, Any]) -> dict[
     salary = clean_text(item.get("salary"))
     salary_min = clean_text(item.get("salaryMin") or item.get("salary_min"))
     salary_max = clean_text(item.get("salaryMax") or item.get("salary_max"))
+    url = clean_text(item.get("url"))
+    if source == "FreeHire":
+        # The upstream CLI may omit the employer URL. Its public slug
+        # identifies the corresponding FreeHire posting.
+        url = url or clean_text(item.get("apply_url"))
+        slug = clean_text(item.get("id"))
+        if not url and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]*", slug):
+            url = f"https://freehire.me/jobs/{slug}"
 
     return {
         "source": source,
@@ -577,7 +585,7 @@ def make_job(source: str, scope: str, query: str, item: dict[str, Any]) -> dict[
         "location": clean_text(item.get("location")),
         "modality": clean_text(item.get("modality") or item.get("work_mode")),
         "date": clean_text(item.get("date")),
-        "url": clean_text(item.get("url")),
+        "url": url,
         "salary": salary,
         "salary_min": salary_min,
         "salary_max": salary_max,
